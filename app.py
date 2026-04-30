@@ -126,7 +126,11 @@ def logout():
     session.clear()
     return redirect("/login")
 
-
+@app.route("/admin_users")
+def admin_users():
+    from ml_code.database import get_all_users
+    users = get_all_users()
+    return render_template("admin_users.html", users=users)
 
 # ---------------- HOME ----------------
 @app.route("/")

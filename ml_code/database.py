@@ -1,10 +1,11 @@
-import sqlite3
+import os
+import psycopg2
 
-DB_NAME = "users.db"
+DATABASE_URL = os.getenv("DATABASE_URL")
 
 
 def get_connection():
-    return sqlite3.connect(DB_NAME)
+    return psycopg2.connect(DATABASE_URL)
 
 
 # ----------------------------
@@ -16,7 +17,7 @@ def init_db():
 
     c.execute("""
     CREATE TABLE IF NOT EXISTS users (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        id SERIAL PRIMARY KEY,
         username TEXT UNIQUE,
         password TEXT,
         api_key TEXT,
@@ -37,7 +38,7 @@ def add_user(username, password, api_key, api_secret):
 
     try:
         c.execute(
-            "INSERT INTO users (username, password, api_key, api_secret) VALUES (?, ?, ?, ?)",
+            "INSERT INTO users (username, password, api_key, api_secret) VALUES (%s, %s, %s, %s)",
             (username, password, api_key, api_secret)
         )
         conn.commit()
@@ -54,7 +55,7 @@ def get_user_by_username(username):
     conn = get_connection()
     c = conn.cursor()
 
-    c.execute("SELECT * FROM users WHERE username = ?", (username,))
+    c.execute("SELECT * FROM users WHERE username = %s", (username,))
     user = c.fetchone()
 
     conn.close()
@@ -65,7 +66,7 @@ def get_user_by_id(user_id):
     conn = get_connection()
     c = conn.cursor()
 
-    c.execute("SELECT * FROM users WHERE id = ?", (user_id,))
+    c.execute("SELECT * FROM users WHERE id = %s", (user_id,))
     user = c.fetchone()
 
     conn.close()

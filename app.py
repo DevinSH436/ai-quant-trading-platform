@@ -168,17 +168,19 @@ engine = PaperTradingEngine()
 
 from ml_code.alpaca_client import get_orders
 
-@app.route("/dashboard")
+@@app.route("/dashboard")
 def dashboard():
 
-    # 🔴 1. AUTH CHECK
     if "user_id" not in session:
-        return redirect("/login")
+        return redirect(url_for("login"))
 
-    # 🔴 2. GET USER
-    user = get_user_by_id(session["user_id"])
+    user = get_user_by_id(session.get("user_id"))
+
+    if not user:
+        return redirect(url_for("login"))
 
     username = user[1]
+
     api_key = user[3]
     api_secret = user[4]
 

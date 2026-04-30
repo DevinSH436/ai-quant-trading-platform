@@ -168,7 +168,7 @@ engine = PaperTradingEngine()
 
 from ml_code.alpaca_client import get_orders
 
-@@app.route("/dashboard")
+@app.route("/dashboard")
 def dashboard():
 
     if "user_id" not in session:

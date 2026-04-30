@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-3xl font-bold mb-6">Alpaca Paper Trading</h2>
+
+<!-- MESSAGE -->
+{% if message %}
+<div class="bg-green-100 text-green-800 p-4 rounded mb-6">
+    {{ message }}
+</div>
+{% endif %}
+
+<!-- ACCOUNT -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-3">Account Info</h3>
+
+    <p><b>Status:</b> {{ account.status }}</p>
+    <p><b>Buying Power:</b> ${{ account.buying_power }}</p>
+    <p><b>Equity:</b> ${{ account.equity }}</p>
+</div>
+
+<!-- TRADE FORM -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-3">Place Trade</h3>
+
+    <form method="POST" class="flex gap-4">
+
+        <input type="text" name="symbol" placeholder="AAPL"
+               class="border p-2 rounded" required>
+
+        <input type="number" name="qty" placeholder="Qty"
+               class="border p-2 rounded" required>
+
+        <button name="action" value="buy"
+                class="bg-green-500 text-white px-4 py-2 rounded">
+            BUY
+        </button>
+
+        <button name="action" value="sell"
+                class="bg-red-500 text-white px-4 py-2 rounded">
+            SELL
+        </button>
+
+    </form>
+</div>
+
+<!-- POSITIONS -->
+<div class="bg-white p-6 rounded-lg shadow">
+    <h3 class="text-xl font-bold mb-3">Open Positions</h3>
+
+    {% if positions %}
+        {% for pos in positions %}
+            <p>
+                <b>{{ pos.symbol }}</b> —
+                {{ pos.qty }} shares —
+                ${{ pos.market_value }}
+            </p>
+        {% endfor %}
+    {% else %}
+        <p>No positions</p>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-3xl font-bold mb-6">Features & Model Analysis</h2>
+
+{% if result %}
+
+<!-- 🔴 ERROR MESSAGE -->
+{% if result.error %}
+<div class="bg-red-100 p-4 rounded mb-6">
+    ⚠️ Pipeline failed for {{ result.stock }}. Showing fallback data.
+</div>
+{% endif %}
+
+<!-- Metrics Explanation -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Understanding Model Metrics</h3>
+
+    <p><b>Accuracy:</b> Overall correctness</p>
+    <p><b>Precision:</b> How many predicted UP were correct</p>
+    <p><b>Recall:</b> How many actual UP were captured</p>
+    <p><b>F1 Score:</b> Balance of precision & recall</p>
+</div>
+
+<!-- Model Performance -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Model Performance Comparison</h3>
+
+    {% if result.evaluation %}
+        {% for model, metrics in result.evaluation.items() %}
+        <div class="mb-3">
+            <b>{{ model }}</b> —
+            Accuracy: {{ "%.2f"|format(metrics.get('accuracy', 0)) }},
+            Precision: {{ "%.2f"|format(metrics.get('precision', 0)) }},
+            Recall: {{ "%.2f"|format(metrics.get('recall', 0)) }},
+            F1: {{ "%.2f"|format(metrics.get('f1', 0)) }}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No evaluation data available</p>
+    {% endif %}
+</div>
+
+<!-- Model Selection -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Model Selection Logic</h3>
+    <p>Best model is selected based on performance metrics.</p>
+</div>
+
+<!-- Backtest -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Backtest Results</h3>
+
+    {% if result.backtest %}
+        <p><b>Final Capital:</b> ${{ "%.2f"|format(result.backtest.get('Final Capital', 0)) }}</p>
+        <p><b>Total Return:</b> {{ "%.2f"|format(result.backtest.get('Total Return %', 0) * 100) }}%</p>
+        <p><b>Sharpe Ratio:</b> {{ "%.2f"|format(result.backtest.get('Sharpe Ratio', 0)) }}</p>
+        <p><b>Max Drawdown:</b> {{ "%.2f"|format(result.backtest.get('Max Drawdown %', 0) * 100) }}%</p>
+    {% else %}
+        <p>No backtest data available</p>
+    {% endif %}
+</div>
+
+{% endif %}
+
+{% endblock %}

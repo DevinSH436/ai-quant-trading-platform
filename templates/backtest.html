@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-3xl font-bold mb-6">Backtesting & Model Evaluation</h2>
+
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+
+    <h3 class="text-xl font-bold mb-4">What is Backtesting?</h3>
+
+    <p>
+        Backtesting is the process of testing a trading strategy using historical market data.
+        It simulates how the AI model would have performed in real trading conditions.
+    </p>
+
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+
+    <h3 class="text-xl font-bold mb-4">How It Works in This System</h3>
+
+    <ul class="list-disc ml-6 mt-2">
+        <li>The model is trained using past stock data</li>
+        <li>Predictions (BUY/SELL) are generated for each time step</li>
+        <li>A simulated portfolio executes trades based on predictions</li>
+        <li>Capital is updated after each trade</li>
+        <li>Performance metrics are calculated</li>
+    </ul>
+
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+
+    <h3 class="text-xl font-bold mb-4">Key Metrics</h3>
+
+    <p><b>Total Return:</b> Measures profit/loss over the test period</p>
+    <p><b>Sharpe Ratio:</b> Risk-adjusted return</p>
+    <p><b>Max Drawdown:</b> Largest loss from peak to trough</p>
+
+</div>
+
+<div class="bg-white p-6 rounded-lg shadow">
+
+    <h3 class="text-xl font-bold mb-4">Why Backtesting Matters</h3>
+
+    <p>
+        Backtesting allows us to evaluate the effectiveness of the model before deploying it in live trading.
+        It helps identify risk, profitability, and stability of the strategy.
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-3xl font-bold mb-6">About This Project</h2>
+
+<!-- Intro -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <p>
+        This project is an AI-powered stock trading system designed to analyze financial data,
+        generate predictions, and simulate trading strategies using machine learning.
+    </p>
+</div>
+
+<!-- Motivation -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-3">Motivation</h3>
+    <p>
+        Stock markets are highly unpredictable and influenced by multiple factors.
+        Traditional trading often relies on intuition, which can lead to inconsistent results.
+        This project aims to provide a data-driven approach to decision-making using machine learning.
+    </p>
+</div>
+
+<!-- What the system does -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-3">What This System Does</h3>
+
+    <ul class="list-disc ml-6">
+        <li>Fetches real-time stock data</li>
+        <li>Generates technical indicators (RSI, Moving Averages, Momentum)</li>
+        <li>Trains multiple machine learning models</li>
+        <li>Selects the best model based on performance</li>
+        <li>Predicts stock price direction</li>
+        <li>Generates BUY/SELL signals</li>
+        <li>Simulates trading using backtesting</li>
+    </ul>
+</div>
+
+<!-- Tech Stack -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-3">Technology Used</h3>
+
+    <ul class="list-disc ml-6">
+        <li>Python (Machine Learning & Backend)</li>
+        <li>Flask (Web Framework)</li>
+        <li>Tailwind CSS (Frontend UI)</li>
+        <li>Scikit-learn (ML Models)</li>
+        <li>Alpha Vantage API (Stock Data)</li>
+    </ul>
+</div>
+
+{% endblock %}

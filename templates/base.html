@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI Trading System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- NAVBAR -->
+    <nav class="bg-white shadow px-8 py-4 flex justify-between items-center">
+
+        <h1 class="text-xl font-bold text-gray-800">
+            AI Trading
+        </h1>
+
+        <div class="flex gap-6 text-gray-600 items-center">
+
+        <a href="/" class="hover:text-black">Home</a>
+        <a href="/about" class="hover:text-black">About</a>
+        <a href="/idea" class="hover:text-black">Our Idea</a>
+        <a href="/features" class="hover:text-black">Features</a>
+        <a href="/backtest" class="hover:text-black">Backtesting</a>
+        <a href="/dashboard" class="hover:text-black font-semibold">Dashboard</a>
+        <a href="/paper" class="hover:text-black">Paper Trading</a>
+        <a href="/alpaca" class="hover:text-black">Settings</a>
+
+        {% if 'user_id' in session %}
+            <a href="/logout"
+            class="ml-4 bg-red-500 text-white px-3 py-1 rounded-lg hover:bg-red-600">
+                Logout
+            </a>
+        {% endif %}
+
+    </div>
+
+    </nav>
+
+    <!-- MAIN -->
+    <main class="max-w-6xl mx-auto p-6">
+        {% block content %}{% endblock %}
+    </main>
+
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+flask
+pandas
+numpy
+scikit-learn
+alpaca-trade-api
+gunicorn
+schedule
+psycopg2-binary
+sqlalchemy

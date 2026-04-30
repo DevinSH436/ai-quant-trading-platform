@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-3xl font-bold mb-6">Our Idea</h2>
+
+<!-- Problem -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Problem Statement</h3>
+    <p>
+        Stock markets are highly volatile and difficult to predict using traditional methods.
+        Traders often rely on intuition rather than data-driven strategies.
+    </p>
+</div>
+
+<!-- Solution -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Our Solution</h3>
+    <p>
+        We built an AI-powered system that uses machine learning to analyze stock data,
+        predict future price direction, and simulate trading strategies using backtesting.
+    </p>
+</div>
+
+<!-- Pipeline -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">System Pipeline</h3>
+    <p>
+        Data → Feature Engineering → Model Training → Prediction → Signal Generation → Backtesting
+    </p>
+</div>
+
+<!-- How it Works -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">How It Works</h3>
+    <ul class="list-disc ml-6">
+        <li>Stock data is fetched using an API</li>
+        <li>Technical indicators like RSI, Moving Averages, and Momentum are calculated</li>
+        <li>Multiple ML models are trained on historical data</li>
+        <li>The best model is selected based on performance</li>
+        <li>The model predicts whether price will go UP or DOWN</li>
+        <li>Trading signals (BUY/SELL) are generated</li>
+        <li>A backtesting engine simulates trades to evaluate performance</li>
+    </ul>
+</div>
+
+<!-- Dashboard -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Dashboard Integration</h3>
+    <p>
+        The dashboard allows users to input a stock, run the full pipeline,
+        and view predictions, model performance, and simulated trading results.
+    </p>
+</div>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="text-3xl font-bold mb-6">Features & Model Analysis</h2>
+
+{% if result %}
+
+<!-- Metrics Explanation -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Understanding Model Metrics</h3>
+
+    <p><b>Accuracy:</b> Measures overall correctness of predictions.</p>
+    <p><b>Precision:</b> Out of predicted UP signals, how many were correct.</p>
+    <p><b>Recall:</b> Out of actual UP movements, how many were correctly predicted.</p>
+    <p><b>F1 Score:</b> Balance between precision and recall.</p>
+</div>
+
+<!-- Model Performance -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Model Performance Comparison</h3>
+
+    {% if result.evaluation %}
+    {% for model, metrics in result.evaluation.items() %}
+        <div class="mb-3">
+            <b>{{ model }}</b> —
+            Accuracy: {{ "%.2f"|format(metrics['accuracy']) }},
+            Precision: {{ "%.2f"|format(metrics['precision']) }},
+            Recall: {{ "%.2f"|format(metrics['recall']) }},
+            F1: {{ "%.2f"|format(metrics['f1']) }}
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="text-gray-500">Model evaluation unavailable</p>
+{% endif %}
+</div>
+
+<!-- Model Selection -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Model Selection Logic</h3>
+
+    <p>
+        The system compares multiple machine learning models and selects the best one
+        based on evaluation metrics such as accuracy and F1 score.
+    </p>
+
+    <p class="mt-2">
+        For example, if Gradient Boosting has higher accuracy and better F1 score
+        than Logistic Regression, it is chosen as the final model.
+    </p>
+</div>
+
+<!-- Backtesting Explanation -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+    <h3 class="text-xl font-bold mb-4">Backtesting Strategy</h3>
+
+    <p>
+        Backtesting simulates how the trading strategy would have performed in the past.
+    </p>
+
+    <ul class="list-disc ml-6 mt-2">
+        <li>The model predicts BUY or SELL signals for each day</li>
+        <li>When BUY signal is generated, the system enters a trade</li>
+        <li>When SELL signal is generated, the system exits the trade</li>
+        <li>Capital is updated after each trade</li>
+        <li>Performance metrics like return, Sharpe ratio, and drawdown are calculated</li>
+    </ul>
+</div>
+
+<!-- Backtest Results -->
+<!-- Backtest Results -->
+<div class="bg-white p-6 rounded-lg shadow mb-6">
+  <h3 class="text-xl font-bold mb-4">Backtest Results</h3>
+
+  {% if result and result.backtest and result.backtest|length > 0 %}
+    <p><b>Final Capital:</b> ${{ "%.2f"|format(result.backtest.get('Final Capital', 0)) }}</p>
+    <p><b>Total Return:</b> {{ "%.2f"|format(result.backtest.get('Total Return %', 0) * 100) }}%</p>
+    <p><b>Sharpe Ratio:</b> {{ "%.2f"|format(result.backtest.get('Sharpe Ratio', 0)) }}</p>
+    <p><b>Max Drawdown:</b> {{ "%.2f"|format(result.backtest.get('Max Drawdown %', 0) * 100) }}%</p>
+  {% else %}
+    <p class="text-gray-500">Backtest data unavailable</p>
+  {% endif %}
+</div>
+
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-6xl mx-auto p-6">
+
+    <h2 class="text-3xl font-bold mb-6">Paper Trading Dashboard</h2>
+
+    <!-- PORTFOLIO -->
+    <div class="bg-white p-6 rounded-xl shadow-sm border mb-6 text-center">
+        <h2 class="text-4xl font-bold">${{ "%.2f"|format(total_value) }}</h2>
+        <p class="text-gray-500">Total Portfolio Value</p>
+
+        <p class="mt-2"><b>Balance:</b> ${{ "%.2f"|format(balance) }}</p>
+    </div>
+
+    <!-- MANUAL TRADE -->
+    <div class="bg-white p-6 rounded-xl shadow-sm border mb-6">
+
+        <h3 class="text-xl font-bold mb-4">Manual Trade</h3>
+
+        <form method="POST" class="flex gap-3">
+
+            <input name="stock" placeholder="AAPL"
+                   class="border p-2 rounded" required>
+
+            <select name="action" class="border p-2 rounded">
+                <option value="BUY">BUY</option>
+                <option value="SELL">SELL</option>
+            </select>
+
+            <input name="quantity" type="number"
+                   class="border p-2 rounded" required>
+
+            <button class="bg-blue-600 text-white px-4 py-2 rounded">
+                Execute
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- AI AUTO TRADE -->
+    <div class="bg-white p-6 rounded-xl shadow-sm border mb-6">
+
+        <h3 class="text-xl font-bold text-blue-600 mb-4">
+            🤖 AI Auto Trades
+        </h3>
+
+        <form method="POST" action="/run_auto_trade">
+            <input type="hidden" name="source" value="paper">
+
+            <button class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+                 Run AI Auto Trade
+            </button>
+        </form>
+
+        {% if auto_trade_log %}
+            {% for trade in auto_trade_log[-5:] %}
+                <div class="border-b py-2">
+                    <b>{{ trade.stock }}</b> → {{ trade.signal }}
+                    ({{ trade.confidence }})
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No AI trades yet</p>
+        {% endif %}
+
+    </div>
+
+    <!-- HOLDINGS -->
+    <div class="bg-white p-6 rounded-xl shadow-sm border mb-6">
+
+        <h3 class="text-xl font-bold mb-4">Holdings</h3>
+
+        {% if holdings %}
+            {% for stock, data in holdings.items() %}
+                <div class="border-b py-2 flex justify-between">
+
+                    <div>
+                        <b>{{ stock }}</b><br>
+                        Qty: {{ data.quantity }}
+                    </div>
+
+                    <div>
+                        Avg Price: ${{ "%.2f"|format(data.avg_price) }}
+                    </div>
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No holdings</p>
+        {% endif %}
+
+    </div>
+
+    <!-- TRADE HISTORY -->
+    <div class="bg-white p-6 rounded-xl shadow-sm border mb-6">
+
+        <h3 class="text-xl font-bold mb-4">Trade History</h3>
+
+        {% if trade_history %}
+            {% for trade in trade_history[::-1] %}
+                <div class="border-b py-2">
+
+                    {% if "BUY" in trade %}
+                        <span class="text-green-600">{{ trade }}</span>
+                    {% elif "SELL" in trade %}
+                        <span class="text-red-600">{{ trade }}</span>
+                    {% else %}
+                        {{ trade }}
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No trades yet</p>
+        {% endif %}
+
+    </div>
+
+    <!-- LIVE SIGNALS -->
+    <div class="bg-white p-6 rounded-xl shadow-sm border">
+
+        <h3 class="text-xl font-bold mb-4">Live Signals</h3>
+
+        {% for r in multi_results %}
+        <div class="border-b py-3 flex justify-between items-center">
+
+            <!-- STOCK -->
+            <div class="font-bold">
+                {{ r.stock }}
+            </div>
+
+            <!-- DIRECTION -->
+            <div>
+                {% if r.direction == "UP" %}
+                    <span class="text-green-600 font-semibold">▲ UP</span>
+                {% elif r.direction == "DOWN" %}
+                    <span class="text-red-600 font-semibold">▼ DOWN</span>
+                {% else %}
+                    <span class="text-gray-500">NEUTRAL</span>
+                {% endif %}
+            </div>
+
+            <!-- CONFIDENCE -->
+            <div>
+                {{ "%.2f"|format(r.confidence) }}
+            </div>
+
+            <!-- SIGNAL -->
+            <div>
+                {% if r.signal == "BUY" %}
+                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded">
+                        BUY
+                    </span>
+                {% elif r.signal == "SELL" %}
+                    <span class="bg-red-100 text-red-700 px-2 py-1 rounded">
+                        SELL
+                    </span>
+                {% else %}
+                    <span class="bg-gray-100 px-2 py-1 rounded">
+                        HOLD
+                    </span>
+                {% endif %}
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

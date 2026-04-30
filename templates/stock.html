@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-4xl mx-auto p-6">
+
+    <h2 class="text-3xl font-bold mb-6">{{ symbol }} Trading View</h2>
+
+    <!-- BUY / SELL -->
+    {% if message %}
+    <div class="mb-4 p-3 bg-green-100 text-green-700 rounded">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    <form method="POST" class="flex gap-4 mb-6">
+
+        <button name="action" value="buy"
+            class="bg-green-500 text-white px-6 py-3 rounded-lg hover:bg-green-600">
+            BUY
+        </button>
+
+        <button name="action" value="sell"
+            class="bg-red-500 text-white px-6 py-3 rounded-lg hover:bg-red-600">
+            SELL
+        </button>
+
+    </form>
+
+    <!-- SIGNAL INFO -->
+    <div class="mb-6">
+        <p><b>Direction:</b> {{ result.direction }}</p>
+        <p><b>Confidence:</b> {{ "%.2f"|format(result.confidence|float) }}</p>
+        <p><b>Signal:</b> {{ result.advanced_signal }}</p>
+    </div>
+
+    <!-- CHART -->
+    <canvas id="chart"></canvas>
+
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const ctx = document.getElementById('chart').getContext('2d');
+
+    const chartData = {
+        labels: {{ dates | tojson }},
+        datasets: [{
+            data: {{ prices | tojson }},
+            borderColor: 'green',
+            backgroundColor: 'rgba(0,200,0,0.1)',
+            fill: true,
+            tension: 0.3
+        }]
+    };
+
+    new Chart(ctx, {
+        type: 'line',
+        data: chartData,
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            }
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

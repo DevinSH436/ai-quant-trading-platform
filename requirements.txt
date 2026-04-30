@@ -10,3 +10,4 @@ sqlalchemy
 xgboost
 logger
 datetime
+psycopg2

@@ -123,33 +123,32 @@ def predict_latest(model, X, scaler, stock):
     X_scaled = scaler.transform(X)
 
     try:
-        proba = model.predict_proba(X_scaled)[0][1]
-        proba = float(proba)
-    except:
+        proba_array = model.predict_proba(X_scaled)[0]
+
+        prediction = int(proba_array.argmax())
+        proba = float(proba_array.max())
+
+    except Exception as e:
+        print("❌ predict_proba failed:", e)
+        prediction = -1
         proba = 0.5
 
-    # 🔥 get stock profile
+    # 🔥 stock profile
     profile = STOCK_PROFILES.get(stock, {
         "buy_threshold": 0.6,
         "sell_threshold": 0.4,
         "confidence_scale": 1.0
     })
 
-    buy_th = profile["buy_threshold"]
-    sell_th = profile["sell_threshold"]
     scale = profile["confidence_scale"]
 
-    # 🔥 adaptive prediction
-    if proba > buy_th:
-        prediction = 1
-    elif proba < sell_th:
-        prediction = 0
-    else:
-        prediction = -1  # HOLD zone
-
-    # 🔥 adaptive confidence
-    confidence = abs(proba - 0.5) * 2 * scale
+    # 🔥 confidence (fixed)
+    confidence = proba * scale
     confidence = min(confidence, 1.0)
+
+    # 🔥 HOLD zone (optional)
+    if confidence < 0.55:
+        prediction = -1
 
     return prediction, confidence, proba
 

@@ -80,7 +80,7 @@ flowchart LR
 ## 📁 Project Structure
 
 ```text
-stock_ai_project/
+ai-quant-trading-platform/
 ├── app.py                    # Flask app: auth, dashboard, paper trading, Alpaca routes
 ├── config.py                 # Env-based keys, tickers, split ratio, thresholds
 ├── data_fetch.py             # Alpaca daily-bar download -> OHLCV DataFrame
@@ -117,8 +117,8 @@ stock_ai_project/
 ### Installation
 
 ```bash
-git clone https://github.com/DevinSH436/stock_ai_project.git
-cd stock_ai_project
+git clone https://github.com/DevinSH436/ai-quant-trading-platform.git
+cd ai-quant-trading-platform
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt

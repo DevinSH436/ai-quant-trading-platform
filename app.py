@@ -62,17 +62,39 @@ def safe_pipeline(stock):
     return result
 
 
+import os
+import secrets
+
 from flask import Flask, render_template, request, redirect, session
+from werkzeug.security import generate_password_hash, check_password_hash
 
 from ml_code.database import (
     init_db,
     add_user,
     get_user_by_username,
-    get_user_by_id
+    get_user_by_id,
+    update_password
 )
 
 app = Flask(__name__)
-app.secret_key = "supersecretkey"  # required for session
+# Set FLASK_SECRET_KEY in production; the random fallback logs everyone out on restart.
+app.secret_key = os.getenv("FLASK_SECRET_KEY") or secrets.token_hex(32)
+
+
+def verify_password(user, password):
+    """Check a password against the stored hash.
+
+    Accounts created before hashing was added still hold plain text; those are
+    accepted once and upgraded to a hash.
+    """
+    stored = user[2] or ""
+    if stored.startswith(("scrypt:", "pbkdf2:")):
+        return check_password_hash(stored, password)
+
+    if secrets.compare_digest(stored.encode(), password.encode()):
+        update_password(user[0], generate_password_hash(password))
+        return True
+    return False
 
 # 🔥 INIT DB
 init_db()
@@ -90,7 +112,7 @@ def signup():
         api_key = request.form["api_key"]
         api_secret = request.form["api_secret"]
 
-        add_user(username, password, api_key, api_secret)
+        add_user(username, generate_password_hash(password), api_key, api_secret)
 
         return redirect("/login")
 
@@ -109,7 +131,7 @@ def login():
 
         user = get_user_by_username(username)
 
-        if user and user[2] == password:
+        if user and verify_password(user, password):
             session["user_id"] = user[0]
             return redirect("/dashboard")
 
@@ -125,12 +147,6 @@ def login():
 def logout():
     session.clear()
     return redirect("/login")
-
-@app.route("/admin_users")
-def admin_users():
-    from ml_code.database import get_all_users
-    users = get_all_users()
-    return render_template("admin_users.html", users=users)
 
 # ---------------- HOME ----------------
 @app.route("/")

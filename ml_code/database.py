@@ -73,6 +73,16 @@ def get_user_by_id(user_id):
     return user
 
 
+def update_password(user_id, password_hash):
+    conn = get_connection()
+    c = conn.cursor()
+
+    c.execute("UPDATE users SET password = %s WHERE id = %s", (password_hash, user_id))
+
+    conn.commit()
+    conn.close()
+
+
 def get_all_users():
     conn = get_connection()
     c = conn.cursor()

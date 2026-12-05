@@ -131,6 +131,10 @@ pip install -r requirements.txt
 | `ALPACA_API_KEY` | Alpaca key used for market-data requests |
 | `ALPACA_SECRET_KEY` | Alpaca secret used for market-data requests |
 | `DATABASE_URL` | PostgreSQL connection string; the `users` table is created on startup |
+| `FLASK_SECRET_KEY` | Signs session cookies. If unset, a random key is generated at startup and sessions reset on restart |
+| `NEWSAPI_KEY` | Optional. Enables headline sentiment; without it sentiment is neutral |
+
+Passwords are stored as salted Werkzeug (scrypt) hashes. Accounts created before hashing was added are upgraded automatically on their next login.
 
 Each user supplies their own Alpaca paper keys at sign-up; those are used for account, position and order calls.
 
@@ -193,7 +197,7 @@ The local paper-trading "AI auto trade" button acts only on signals with confide
 - Wire the existing `risk_manager.py` filter (volatility cap, news veto, position control) into live order flow
 - Move to walk-forward, out-of-sample backtesting with annualised Sharpe and transaction costs
 - Cache trained models per ticker instead of retraining on every page load
-- Harden the web app: hashed passwords, encrypted broker keys, secrets from environment variables, and an authenticated admin view
+- Encrypt users' Alpaca API keys at rest and add CSRF protection to the forms
 
 ## 👤 Author
 

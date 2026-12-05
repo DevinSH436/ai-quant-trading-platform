@@ -1,9 +1,14 @@
+import os
+
 import requests
 
-API_KEY = "a5057f66c29849cab27a327dba181820"
+API_KEY = os.getenv("NEWSAPI_KEY")
 
 
 def get_news_sentiment(stock):
+
+    if not API_KEY:
+        return 0  # no key configured: treat sentiment as neutral
 
     url = f"https://newsapi.org/v2/everything?q={stock}&apiKey={API_KEY}&pageSize=5"
 
